@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMX – Associação Mourãoense de Xadrez</title>
+<meta name="description" content="Site oficial da Associação Mourãoense de Xadrez (AMX), Campo Mourão – PR. Xadrez como esporte, educação e inclusão social.">
+<link rel="icon" href="favicon.png">
+<link rel="canonical" href="https://amxadrez.com.br/">
+<meta property="og:title" content="AMX – Associação Mourãoense de Xadrez">
+<meta property="og:description" content="Xadrez como esporte, educação e inclusão social em Campo Mourão – PR.">
+<meta property="og:image" content="https://amxadrez.com.br/logo-amx.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: institucional, sóbrio e orgulhoso — uma entidade esportiva séria de Campo Mourão.
+   IDEA: o tabuleiro de xadrez; cada seção é uma "casa" e a página alterna casas claras e escuras.
+   PICTURE: tabuleiro em perspectiva com o cavalo da AMX de pé sobre ele, sob luz de holofote.
+   COLOUR and TYPE: grafite do logo + branco, azul-real como lance decisivo; Saira Condensed (letra do logo) + Inter.
+   LAYOUT: faixas de largura total alternando claro/escuro; conteúdo até 1200px; empilha abaixo de 600px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1114);--ink:light-dark(#16181c,#eceef1);--mut:light-dark(#5b616b,#a3a9b3);--dk:#16181c;--dk2:#22262c;--line:light-dark(#e3e5e9,#2a2e35);--soft:light-dark(#f3f4f6,#171a1e);--ac:#1f4bd8;--ac2:light-dark(#1f4bd8,#6f8fff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Condensed",Impact,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(32px,5vw,48px);font-weight:800}h3{font-size:24px;font-weight:700}
+a{color:var(--ac2)}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.wrap{max-width:1200px;margin:0 auto}
+.lead{font-size:17px;color:var(--mut);max-width:65ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px}
+.btn.pri{background:var(--ac);color:#fff}.btn.pri:hover{background:#163bb0}
+.btn.ghost{border-color:currentColor;color:inherit;background:transparent}
+:focus-visible{outline:3px solid #6f8fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--dk) 94%,transparent);backdrop-filter:blur(8px);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.brand img{width:40px;height:40px;object-fit:contain;filter:invert(1) brightness(1.6)}
+.brand b{font:800 26px/1 "Saira Condensed",sans-serif;letter-spacing:.02em}.brand small{display:block;font-size:12px;color:#b9bec7}
+.menu{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.menu a{display:block;padding:12px 12px;color:#e7e9ee;text-decoration:none;font-weight:500;font-size:15px;border-radius:8px}
+.menu a:hover{background:#ffffff14;color:#fff}
+.tog{display:none;background:none;border:2px solid #ffffff40;color:#fff;border-radius:10px;width:48px;height:48px;font-size:22px;cursor:pointer}
+.acts{display:flex;gap:8px;order:3}
+.lupa{background:#ffffff14;border:2px solid #ffffff30;color:#fff;border-radius:10px;width:48px;height:48px;display:grid;place-items:center;cursor:pointer}
+.lupa:hover{background:#ffffff26}
+.srch{position:fixed;inset:0;z-index:50;background:#0b0c0fcc;backdrop-filter:blur(6px);display:none;padding:max(8vh,16px) max(5vw,16px)}
+.srch.on{display:block}
+.sbox{max-width:680px;margin:0 auto;background:var(--bg);color:var(--ink);border-radius:18px;box-shadow:0 30px 80px #000a;overflow:hidden}
+.sbar{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line)}
+.sbar svg{flex:none;color:var(--mut)}
+.sbar input{flex:1;border:0;background:transparent;color:var(--ink);font:18px Inter,sans-serif;min-height:52px;outline:none;padding:0}
+.sx{background:var(--soft);border:0;color:var(--ink);border-radius:10px;min-width:48px;min-height:44px;cursor:pointer;font-size:14px}
+.sres{list-style:none;margin:0;padding:8px;max-height:min(60vh,520px);overflow-y:auto}
+.sres a{display:block;padding:12px 14px;border-radius:10px;text-decoration:none;color:inherit}
+.sres a:hover,.sres a.sel{background:var(--soft)}
+.sres small{display:block;font-size:13px;color:var(--ac2);font-weight:600}
+.sres span{font-size:15px;color:var(--mut)}
+.sres mark{background:#ffe27a;color:#16181c;border-radius:3px;padding:0 2px}
+.sempty{padding:18px;color:var(--mut);font-size:15px}
+.flash{animation:fl 2s ease}
+@keyframes fl{0%,40%{background:#ffe27a66;box-shadow:0 0 0 8px #ffe27a66}100%{background:transparent;box-shadow:0 0 0 8px transparent}}
+@media(max-width:960px){.tog{display:block}.menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--dk);padding:8px max(5vw,16px) 16px;border-top:1px solid #ffffff1a}.menu.open{display:flex}.menu a{padding:14px 8px;font-size:17px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="cavalo.webp" alt=""><span><b>AMX</b><small>Associação Mourãoense de Xadrez</small></span></a>
+    <div class="acts">
+    <button class="lupa" id="lupa" aria-label="Pesquisar no site" title="Pesquisar (Ctrl+K)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+    <button class="tog" id="tog" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    </div>
+    <ul class="menu" id="menu">
+      <li><a href="#quem-somos">Quem somos</a></li>
+      <li><a href="#finalidades">Finalidades</a></li>
+      <li><a href="#diretoria">Diretoria</a></li>
+      <li><a href="#transparencia">Transparência</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
+</header>
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="Pesquisar no site">
+  <div class="sbox">
+    <div class="sbar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="sq" type="search" placeholder="Pesquisar: estatuto, torneios, escola, contato…" autocomplete="off"><button class="sx" id="sx" aria-label="Fechar pesquisa">Esc</button></div>
+    <ul class="sres" id="sres"></ul>
+  </div>
+</div>
+<main id="conteudo" tabindex="-1">
+
+<style>
+.hero{background:radial-gradient(ellipse 60% 70% at 72% 30%,#3a4049 0%,var(--dk) 62%) ,var(--dk);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;min-height:min(640px,86vh)}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:800;margin-bottom:16px}
+.hero h1 span{display:block;font-size:.42em;font-weight:500;color:#b9bec7;letter-spacing:.01em;margin-bottom:10px}
+.hero p{color:#cdd1d8;font-size:18px;max-width:52ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stage{position:relative;height:clamp(300px,44vw,520px)}
+.board{position:absolute;left:50%;bottom:4%;width:min(92%,520px);aspect-ratio:1;transform:translateX(-50%) perspective(900px) rotateX(58deg) rotateZ(-12deg);transform-origin:50% 80%;box-shadow:0 40px 60px #0009;border:10px solid #2c3037;border-radius:6px}
+.board svg{display:block;width:100%;height:100%}
+.knight{position:absolute;left:50%;bottom:28%;width:min(46%,250px);transform:translateX(-46%);filter:invert(1) brightness(1.35) contrast(1.1) drop-shadow(0 24px 22px #000a);animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translate(-46%,40px)}to{opacity:1;transform:translate(-46%,0)}}
+.spot{position:absolute;left:50%;top:-10%;width:70%;height:90%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 0%,#ffffff22,transparent 70%);pointer-events:none}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:12px}.stage{order:-1;height:300px}}
+</style>
+<section class="hero band" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1><span>Site oficial · Campo Mourão – PR</span>Associação Mourãoense de Xadrez</h1>
+      <p>Desde 2013 levando o xadrez a crianças, jovens, adultos e idosos de Campo Mourão e da região da COMCAM — como esporte, ferramenta educacional e caminho de inclusão social.</p>
+      <div class="cta">
+        <a class="btn pri" href="#contato">Fale com a AMX</a>
+        <a class="btn ghost" href="#transparencia">Portal da Transparência</a>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="spot"></div>
+      <div class="board"><svg viewBox="0 0 8 8" id="bd"></svg></div>
+      <img class="knight" src="cavalo.webp" alt="">
+    </div>
+  </div>
+</section>
+
+<style>
+.facts{background:var(--ac);color:#fff;padding:28px max(5vw,16px)}
+.facts ul{list-style:none;margin:0 auto;padding:0;max-width:1200px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.facts b{display:block;font:800 clamp(28px,3.6vw,40px)/1 "Saira Condensed",sans-serif}
+.facts span{font-size:14px;color:#dfe6ff}
+@media(max-width:760px){.facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="facts">
+  <ul>
+    <li><b>2013</b><span>Fundada em 25 de novembro</span></li>
+    <li><b>Utilidade pública</b><span>Municipal · Lei nº 3.534/2014</span></li>
+    <li><b>Utilidade pública</b><span>Estadual · Lei nº 19.735/2018</span></li>
+    <li><b>Lei Pelé</b><span>Estatuto adequado aos arts. 18 e 18-A</span></li>
+  </ul>
+</div>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center}
+.about p{max-width:65ch}
+.card-logo{background:#fff;border-radius:18px;padding:28px;box-shadow:0 20px 50px #0000001f;border:1px solid var(--line)}
+.card-logo img{width:100%;height:auto;display:block}
+.recon{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
+.recon li{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}.card-logo{max-width:340px}}
+</style>
+<section class="band about" id="quem-somos">
+  <div class="wrap">
+    <div>
+      <h2>Quem somos</h2>
+      <p class="lead">A AMX é uma associação esportiva sem fins lucrativos e sem cunho político-partidário, com sede em Campo Mourão (PR) e atuação em todos os municípios da COMCAM.</p>
+      <p>Promovemos o xadrez de forma continuada e planejada, unindo esporte, educação, cultura e assistência social. Organizamos competições, formamos atletas, professores e treinadores, e representamos Campo Mourão em torneios fora da cidade.</p>
+      <p>Nossas atividades são preferencialmente gratuitas e abertas a todos, sem qualquer tipo de discriminação de origem, raça, sexo, cor, religião, idade ou condição social.</p>
+      <p style="margin-bottom:6px"><strong>Entidades de administração do xadrez reconhecidas pela AMX:</strong></p>
+      <ul class="recon"><li>CBX – Confederação Brasileira de Xadrez</li><li>FEXPAR – Federação de Xadrez do Paraná</li><li>FIDE – Federação Internacional de Xadrez</li></ul>
+    </div>
+    <div class="card-logo"><img src="logo-amx.webp" alt="Logotipo da AMX – Associação Mourãoense de Xadrez" width="769" height="858"></div>
+  </div>
+</section>
+
+<style>
+.fins{background:var(--dk);color:#fff}
+.fins .lead{color:#b9bec7}
+.grid8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:32px;border:1px solid #ffffff1f}
+.sq{padding:26px 22px;min-height:210px;display:flex;flex-direction:column;gap:10px}
+.sq:nth-child(odd){background:var(--dk2)}.sq:nth-child(even){background:#1a1d22}
+.sq .n{font:700 15px/1 "Saira Condensed",sans-serif;color:#8fa6ff}
+.sq h3{font-size:22px;margin:0}.sq p{margin:0;color:#c3c8d0;font-size:15px}
+.sq.hl{background:var(--ac)!important}.sq.hl .n,.sq.hl p{color:#e6ecff}
+@media(max-width:960px){.grid8{grid-template-columns:repeat(2,minmax(0,1fr))}.sq:nth-child(4n+2),.sq:nth-child(4n+3){background:var(--dk2)}.sq:nth-child(4n+1),.sq:nth-child(4n+4){background:#1a1d22}}
+@media(max-width:520px){.grid8{grid-template-columns:1fr}.sq{min-height:0}.sq:nth-child(odd){background:var(--dk2)}.sq:nth-child(even){background:#1a1d22}}
+</style>
+<section class="band fins" id="finalidades">
+  <div class="wrap">
+    <h2>O que fazemos</h2>
+    <p class="lead">As finalidades da AMX, conforme o Estatuto Social (art. 4º), em oito casas do tabuleiro.</p>
+    <div class="grid8" id="fins"></div>
+  </div>
+</section>
+
+<style>
+.gov .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.pres{border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--soft);display:flex;gap:20px;align-items:center}
+.av{flex:none;width:84px;height:84px;border-radius:50%;background:var(--dk);display:grid;place-items:center}
+.av img{width:56px;filter:invert(1) brightness(1.5)}
+.pres small{color:var(--mut);font-size:14px}.pres h3{margin:2px 0 0}
+.org{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.org li{border-left:4px solid var(--ac);padding:14px 18px;background:var(--soft);border-radius:0 12px 12px 0}
+.org b{display:block;font-family:"Saira Condensed",sans-serif;font-size:21px}
+.org span{color:var(--mut);font-size:15px}
+@media(max-width:760px){.gov .wrap{grid-template-columns:1fr;gap:28px}}
+</style>
+<section class="band gov" id="diretoria">
+  <div class="wrap">
+    <div>
+      <h2>Diretoria e governança</h2>
+      <p class="lead">Gestão democrática, alternância de poder e prestação de contas — princípios que o estatuto da AMX assegura conforme a Lei nº 9.615/1998.</p>
+      <div class="pres">
+        <div class="av"><img src="cavalo.webp" alt=""></div>
+        <div><small>Presidente</small><h3>Marcos Vinicius Vicente</h3></div>
+      </div>
+    </div>
+    <ul class="org">
+      <li><b>Assembleia Geral</b><span>Órgão máximo de deliberação, formado pelos associados em dia com suas obrigações. Aprova estatuto, contas e elege os dirigentes.</span></li>
+      <li><b>Diretoria Executiva</b><span>Administra a associação, executa os programas e projetos e representa a AMX perante órgãos públicos e entidades do xadrez.</span></li>
+      <li><b>Conselho Fiscal</b><span>Fiscaliza a gestão financeira e emite parecer sobre a prestação de contas anual antes da votação em assembleia.</span></li>
+      <li><b>Quadro social</b><span>Sócios fundadores, contribuintes, beneméritos, aspirantes (menores de 18 anos) e cortesia.</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.transp{background:var(--soft);border-block:1px solid var(--line)}
+.tl{list-style:none;margin:28px 0 36px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tl li{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}
+.tl time{font:700 15px/1 "Saira Condensed",sans-serif;color:var(--ac2);white-space:nowrap}
+.tl p{margin:8px 0 0;font-size:15px}
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.doc{display:flex;flex-direction:column;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.doc:hover{transform:translateY(-3px);box-shadow:0 14px 30px #0000001a}
+.ico{width:46px;height:56px;border-radius:6px;background:var(--dk);color:#fff;display:grid;place-items:end center;padding-bottom:7px;font:700 13px/1 Inter,sans-serif;clip-path:polygon(0 0,72% 0,100% 22%,100% 100%,0 100%)}
+.doc h3{font-size:22px;margin:0}.doc p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.doc .go{font-weight:600;color:var(--ac2)}
+.cnpj{margin-top:28px;font-size:15px;color:var(--mut)}
+@media(max-width:860px){.tl,.docs{grid-template-columns:1fr}}
+</style>
+<section class="band transp" id="transparencia">
+  <div class="wrap">
+    <h2>Transparência</h2>
+    <p class="lead">Publicidade dos atos administrativos é compromisso estatutário da AMX. Aqui ficam os documentos oficiais da entidade, disponíveis para consulta pública.</p>
+    <ul class="tl">
+      <li><time>28/08/2026</time><p>Assembleia Geral Extraordinária aprova, por unanimidade, a 5ª alteração do Estatuto para atender aos arts. 18 e 18-A da Lei Pelé e à Portaria nº 115/2018 do Ministério do Esporte.</p></li>
+      <li><time>28/08/2026</time><p>Assembleia ratifica a prestação de contas do exercício 2024 e aprova, com parecer favorável do Conselho Fiscal, as contas de 2025.</p></li>
+      <li><time>02/09/2026</time><p>Ata registrada no 1º Ofício de Registro de Títulos e Documentos e Pessoas Jurídicas de Campo Mourão.</p></li>
+    </ul>
+    <div class="docs">
+      <a class="doc" href="estatuto-amx-2026.pdf" target="_blank" rel="noopener"><span class="ico">PDF</span><h3>Estatuto Social</h3><p>5ª alteração, aprovada em 28/08/2026 · 24 páginas</p><span class="go">Abrir documento →</span></a>
+      <a class="doc" href="ata-assembleia-28-08-2026.pdf" target="_blank" rel="noopener"><span class="ico">PDF</span><h3>Ata da Assembleia</h3><p>AGE de 28/08/2026 · alteração estatutária e prestação de contas 2024/2025</p><span class="go">Abrir documento →</span></a>
+      <a class="doc" href="cartao-cnpj-amx.pdf" target="_blank" rel="noopener"><span class="ico">PDF</span><h3>Cartão CNPJ</h3><p>Comprovante de inscrição e situação cadastral · emitido em 01/12/2026</p><span class="go">Abrir documento →</span></a>
+    </div>
+    <p class="cnpj"><strong>CNPJ 20.945.562/0001-15</strong> · Associação Privada · Situação cadastral: ativa desde 11/08/2014</p>
+  </div>
+</section>
+
+<style>
+.faq .wrap{max-width:860px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:600;font-size:17px;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:14px;font:500 28px/1 Inter,sans-serif;color:var(--ac2);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 20px;color:var(--mut);max-width:65ch}
+</style>
+<section class="band faq" id="faq">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<style>
+.ct{background:var(--dk);color:#fff}
+.ct .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}
+.ct .lead{color:#b9bec7}
+.info{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:18px}
+.info small{display:block;color:#9aa1ab;font-size:13px}
+.info b{font-weight:600;overflow-wrap:anywhere}
+.copy{margin-left:8px;background:#ffffff1a;color:#fff;border:0;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;min-height:32px}
+form{background:var(--dk2);border-radius:18px;padding:28px;display:grid;gap:14px}
+label{font-size:14px;font-weight:500;color:#d3d7de;display:grid;gap:6px}
+input,textarea,select{font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid #3a3f47;background:#14161a;color:#fff;min-height:48px;width:100%}
+textarea{min-height:130px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.msg{font-size:14px;color:#b9c7ff;min-height:1.2em;margin:0}
+@media(max-width:760px){.ct .wrap{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+</style>
+<section class="band ct" id="contato">
+  <div class="wrap">
+    <div>
+      <h2>Contato</h2>
+      <p class="lead">Quer jogar, inscrever seu filho, levar o xadrez para sua escola ou apoiar a AMX? Fale com a gente.</p>
+      <ul class="info">
+        <li><small>E-mail</small><b id="mail">associacaomouraoensedexadrez@gmail.com</b><button class="copy" data-c="associacaomouraoensedexadrez@gmail.com">Copiar</button></li>
+        <li><small>Sede</small><b>Rua São Josafat, 1863 – Sala 01 – Centro<br>Campo Mourão – PR · CEP 87.302-170</b></li>
+        <li><small>Abrangência</small><b>Campo Mourão e municípios da COMCAM</b></li>
+      </ul>
+    </div>
+    <form id="fm" novalidate>
+      <div class="two">
+        <label>Nome<input id="f-nome" required autocomplete="name"></label>
+        <label>Telefone / WhatsApp<input id="f-tel" type="tel" autocomplete="tel"></label>
+      </div>
+      <label>Assunto<select id="f-ass"><option>Quero praticar xadrez</option><option>Aulas para crianças e jovens</option><option>Xadrez na minha escola</option><option>Torneios e competições</option><option>Parcerias e patrocínio</option><option>Outro assunto</option></select></label>
+      <label>Mensagem<textarea id="f-msg" required></textarea></label>
+      <button class="btn pri" type="submit">Enviar por e-mail</button>
+      <p class="msg" id="fmsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<style>
+footer{background:#0b0c0f;color:#9aa1ab;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:#cfd4db}
+</style>
+<style>
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:#ffe27a;color:#000;padding:12px 18px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}
+.a11y-b{position:fixed;left:16px;bottom:16px;z-index:40;width:56px;height:56px;border-radius:50%;background:var(--ac);color:#fff;border:3px solid #fff;box-shadow:0 8px 24px #0006;cursor:pointer;display:grid;place-items:center}
+.a11y-p{position:fixed;left:16px;bottom:84px;z-index:41;width:min(320px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px #0007;padding:18px;display:none}
+.a11y-p.on{display:block}
+.a11y-p h3{font-size:22px;margin:0 0 12px}
+.a11y-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.a11y-p button{min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--soft);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;padding:6px 8px}
+.a11y-p button[aria-pressed=true]{border-color:var(--ac2);background:var(--ac);color:#fff}
+.a11y-p .full{grid-column:1/-1}
+.a11y-p p{font-size:13px;color:var(--mut);margin:10px 0 0}
+html.ul a{text-decoration:underline!important;text-underline-offset:3px}
+html.lf body,html.lf input,html.lf textarea,html.lf select,html.lf button{font-family:Verdana,Arial,sans-serif!important;letter-spacing:.03em;word-spacing:.12em}
+html.lf p,html.lf li,html.lf summary{line-height:1.85!important}
+html.na *,html.na *::before,html.na *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.hc *{background-color:#000!important;background-image:none!important;color:#fff!important;border-color:#fff!important;box-shadow:none!important}
+html.hc a,html.hc a *,html.hc .go,html.hc summary::after{color:#ffef00!important}
+html.hc .btn.pri,html.hc .sq.hl,html.hc .a11y-b,html.hc .a11y-p button[aria-pressed=true]{background-color:#ffef00!important;color:#000!important}
+html.hc .btn.pri *,html.hc .sq.hl *{color:#000!important}
+html.hc mark{background-color:#ffef00!important;color:#000!important}
+html.hc .card-logo{background-color:#fff!important}
+html.hc img,html.hc svg,html.hc .board{background-color:transparent!important}
+html.hc .facts,html.hc .tl li,html.hc .doc,html.hc .org li,html.hc .pres,html.hc .sq,html.hc input,html.hc textarea,html.hc select{border:2px solid #fff!important}
+html.hc :focus-visible{outline:4px solid #ffef00!important}
+html.gs body{filter:grayscale(1)}
+</style>
+<button class="a11y-b" id="a11yb" aria-label="Acessibilidade" aria-expanded="false" aria-controls="a11yp" title="Acessibilidade"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.2"/><path d="M4 7.5c2.6.8 5.2 1.2 8 1.2s5.4-.4 8-1.2l.5 1.9c-2.1.7-4.2 1.1-6.3 1.3V14l2.2 7.3-1.9.6L12.4 15h-.8l-2.1 6.9-1.9-.6L9.8 14v-3.3c-2.1-.2-4.2-.6-6.3-1.3z"/></svg></button>
+<div class="a11y-p" id="a11yp" role="dialog" aria-label="Opções de acessibilidade">
+  <h3>Acessibilidade</h3>
+  <div class="a11y-g">
+    <button data-z="-1" aria-label="Diminuir texto">A− Diminuir</button>
+    <button data-z="1" aria-label="Aumentar texto">A+ Aumentar</button>
+    <button data-c="hc" aria-pressed="false">Alto contraste</button>
+    <button data-c="gs" aria-pressed="false">Tons de cinza</button>
+    <button data-c="ul" aria-pressed="false">Sublinhar links</button>
+    <button data-c="lf" aria-pressed="false">Fonte legível</button>
+    <button data-c="na" aria-pressed="false" class="full">Parar animações</button>
+    <button id="a11yr" class="full">Restaurar padrão</button>
+  </div>
+  <p>Tradução para Libras: botão VLibras no lado direito da tela.<br>Atalhos: Tab navega pelo site · Ctrl+K abre a pesquisa · Esc fecha janelas.</p>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AMX – Associação Mourãoense de Xadrez · CNPJ 20.945.562/0001-15</span>
+    <a href="#inicio">Voltar ao topo ↑</a>
+  </div>
+</footer>
+
+<script>
+{
+const bd=document.getElementById('bd');let s='';
+for(let r=0;r<8;r++)for(let c=0;c<8;c++)s+=`<rect x="${c}" y="${r}" width="1" height="1" fill="${(r+c)%2?'#2b2f36':'#e9ebef'}"/>`;
+bd.innerHTML=s;
+
+const fins=[
+['Prática do xadrez','Proporcionar e incentivar o xadrez entre associados e cidadãos de Campo Mourão e região.'],
+['Esporte que transforma','Programas para crianças, adolescentes, jovens, adultos e idosos, inclusive pessoas em situação de vulnerabilidade e suas famílias.'],
+['Desporto educacional','Desenvolvimento pessoal, cidadania e aprimoramento escolar, ajudando a evitar a evasão escolar.'],
+['Competições','Torneios para associados e não associados, em conjunto com entidades estaduais e nacionais do xadrez.'],
+['Representação','Equipes e atletas da AMX representando Campo Mourão em competições externas.'],
+['Formação','Iniciação, treinamento e aperfeiçoamento de atletas, professores e treinadores.'],
+['Cultura e difusão','Ações sociais, culturais e educativas que levam o xadrez como esporte e ferramenta educacional.'],
+['Parcerias','Convênios com o poder público e a iniciativa privada, projetos por leis de incentivo e serviços de arbitragem, ensino e eventos.']];
+document.getElementById('fins').innerHTML=fins.map((f,i)=>`<div class="sq${i==1?' hl':''}"><span class="n">${'abcdefgh'[i]}${8-i}</span><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+
+const faqs=[
+['O que é a AMX?','A Associação Mourãoense de Xadrez é uma entidade esportiva sem fins lucrativos, fundada em 2013 em Campo Mourão (PR), reconhecida como de utilidade pública municipal e estadual.'],
+['Quem pode participar?','Qualquer pessoa, de qualquer idade. Menores de 18 anos ingressam como sócios aspirantes, a pedido dos responsáveis. As atividades são preferencialmente gratuitas.'],
+['Preciso saber jogar para começar?','Não. A AMX oferece atividades de iniciação para quem nunca jogou, além de treinamento e aperfeiçoamento para quem já compete.'],
+['Como levar o xadrez para minha escola ou município?','A AMX atua em toda a região da COMCAM e firma convênios e parcerias com instituições públicas e privadas. Envie uma mensagem pelo formulário de contato.'],
+['Como apoiar a AMX?','Você pode se associar como sócio contribuinte, apoiar projetos esportivos ou firmar parceria. Empresas podem apoiar projetos via leis de incentivo ao esporte.'],
+['Onde consulto os documentos da entidade?','Na seção Transparência estão o Estatuto Social, a ata da última assembleia e o cartão CNPJ.']];
+document.getElementById('faqs').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+const tog=document.getElementById('tog'),menu=document.getElementById('menu');
+tog.addEventListener('click',()=>{const o=menu.classList.toggle('open');tog.setAttribute('aria-expanded',o)});
+menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remove('open');tog.setAttribute('aria-expanded','false')}});
+
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copiado!'}catch(e){b.textContent='Selecione e copie'}setTimeout(()=>b.textContent='Copiar',2000)}));
+
+const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const idx=[];
+document.querySelectorAll('section[id]').forEach(sec=>{
+  const nome=sec.querySelector('h2')?.textContent||'Início';
+  sec.querySelectorAll('h1,h2,h3,p,li,summary,details p,.doc,.sq').forEach(el=>{
+    if(el.closest('.doc')&&!el.classList.contains('doc'))return;
+    if(el.closest('.sq')&&!el.classList.contains('sq'))return;
+    const t=el.textContent.replace(/\s+/g,' ').trim();if(t.length<3)return;
+    idx.push({el,sec:nome,t,n:norm(t)});
+  });
+});
+const srch=document.getElementById('srch'),sq=document.getElementById('sq'),sres=document.getElementById('sres');let hits=[],sel=0;
+const abrir=()=>{srch.classList.add('on');sq.value='';render();setTimeout(()=>sq.focus(),30);menu.classList.remove('open')};
+const fechar=()=>{srch.classList.remove('on');document.getElementById('lupa').focus()};
+function snip(h,q){const i=h.n.indexOf(q);const a=Math.max(0,i-50),b=Math.min(h.t.length,i+q.length+80);
+  return (a?'…':'')+esc(h.t.slice(a,i))+'<mark>'+esc(h.t.slice(i,i+q.length))+'</mark>'+esc(h.t.slice(i+q.length,b))+(b<h.t.length?'…':'')}
+function render(){const q=norm(sq.value.trim());
+  if(q.length<2){sres.innerHTML='<li class="sempty">Digite ao menos 2 letras. Sugestões: estatuto, torneios, escola, diretoria, CNPJ.</li>';hits=[];return}
+  const seen=new Set();hits=idx.filter(h=>{if(!h.n.includes(q))return false;const k=h.t;if(seen.has(k))return false;seen.add(k);return true}).slice(0,12);sel=0;
+  sres.innerHTML=hits.length?hits.map((h,i)=>`<li><a href="#" data-i="${i}" class="${i?'':'sel'}"><small>${esc(h.sec)}</small><span>${snip(h,q)}</span></a></li>`).join(''):'<li class="sempty">Nenhum resultado para “'+esc(sq.value)+'”.</li>'}
+function ir(i){const h=hits[i];if(!h)return;fechar();const d=h.el.closest('details');if(d)d.open=true;
+  h.el.scrollIntoView({behavior:'smooth',block:'center'});h.el.classList.remove('flash');void h.el.offsetWidth;h.el.classList.add('flash')}
+document.getElementById('lupa').addEventListener('click',abrir);
+document.getElementById('sx').addEventListener('click',fechar);
+srch.addEventListener('click',e=>{if(e.target===srch)fechar()});
+sq.addEventListener('input',render);
+sres.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();ir(+a.dataset.i)}});
+sq.addEventListener('keydown',e=>{const as=sres.querySelectorAll('a');
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!as.length)return;as[sel]?.classList.remove('sel');sel=(sel+(e.key==='ArrowDown'?1:as.length-1))%as.length;as[sel].classList.add('sel');as[sel].scrollIntoView({block:'nearest'})}
+  if(e.key==='Enter'){e.preventDefault();ir(sel)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&srch.classList.contains('on'))fechar();
+  if((e.key==='k'&&(e.ctrlKey||e.metaKey))||(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))){e.preventDefault();abrir()}});
+
+const R=document.documentElement,zs=[1,1.12,1.25,1.4,1.6];let st={z:0,c:[]};
+try{st=JSON.parse(localStorage.getItem('amx-a11y'))||st}catch(e){}
+const ab=document.getElementById('a11yb'),ap=document.getElementById('a11yp');
+function aplicar(){document.body.style.zoom=zs[st.z];['hc','gs','ul','lf','na'].forEach(c=>{const on=st.c.includes(c);R.classList.toggle(c,on);ap.querySelector(`[data-c=${c}]`).setAttribute('aria-pressed',on)});
+  try{localStorage.setItem('amx-a11y',JSON.stringify(st))}catch(e){}}
+aplicar();
+ab.addEventListener('click',()=>{const o=ap.classList.toggle('on');ab.setAttribute('aria-expanded',o);if(o)ap.querySelector('button').focus()});
+ap.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.z)st.z=Math.max(0,Math.min(zs.length-1,st.z+ +b.dataset.z));
+  else if(b.dataset.c){const c=b.dataset.c;st.c=st.c.includes(c)?st.c.filter(x=>x!==c):[...st.c,c]}
+  else if(b.id==='a11yr')st={z:0,c:[]};
+  aplicar()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ap.classList.contains('on')){ap.classList.remove('on');ab.setAttribute('aria-expanded','false');ab.focus()}});
+
+const fm=document.getElementById('fm'),out=document.getElementById('fmsg');
+fm.addEventListener('submit',e=>{e.preventDefault();
+const n=document.getElementById('f-nome').value.trim(),m=document.getElementById('f-msg').value.trim();
+if(!n||!m){out.textContent='Preencha seu nome e a mensagem.';return}
+const t=document.getElementById('f-tel').value.trim(),a=document.getElementById('f-ass').value;
+const body=`Nome: ${n}\nTelefone: ${t||'-'}\n\n${m}`;
+location.href=`mailto:associacaomouraoensedexadrez@gmail.com?subject=${encodeURIComponent('[Site AMX] '+a)}&body=${encodeURIComponent(body)}`;
+out.textContent='Abrimos seu aplicativo de e-mail com a mensagem pronta. Se ele não abrir, escreva para associacaomouraoensedexadrez@gmail.com.';});
+}
+</script>
+<div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>try{new window.VLibras.Widget('https://vlibras.gov.br/app')}catch(e){}</script>
+</body>
+</html>
