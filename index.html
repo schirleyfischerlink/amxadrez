@@ -79,6 +79,7 @@ a{color:var(--ac2)}
     <ul class="menu" id="menu">
       <li><a href="#quem-somos">Quem somos</a></li>
       <li><a href="#finalidades">Finalidades</a></li>
+      <li><a href="#galeria">Galeria</a></li>
       <li><a href="#diretoria">Diretoria</a></li>
       <li><a href="#transparencia">Transparência</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -185,6 +186,52 @@ a{color:var(--ac2)}
     <div class="grid8" id="fins"></div>
   </div>
 </section>
+
+
+<style>
+.gal{background:var(--bg)}
+.ghead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--soft);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--dk);border-color:var(--dk);color:#fff}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.gcard{position:relative;display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--soft);color:inherit;cursor:pointer;font:inherit;transition:transform .2s,box-shadow .2s}
+.gcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px #0000001f}
+.gcard .ph{aspect-ratio:4/5;width:100%;height:auto;object-fit:cover;display:block;background:#ddd}
+.gcard .cnt{position:absolute;top:10px;right:10px;background:#000000b3;color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+.gcard .tx{padding:14px 16px 16px;display:grid;gap:4px}
+.gcard time{font:700 14px/1.2 "Saira Condensed",sans-serif;color:var(--ac2)}
+.gcard b{font:700 19px/1.15 "Saira Condensed",sans-serif}
+.gmore{display:flex;justify-content:center;margin-top:24px}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(1000px,94vw);width:100%;color:#fff}
+dialog.lb::backdrop{background:#0b0c0fee}
+.lbw{display:grid;gap:12px}
+.lbimg{position:relative;display:grid;place-items:center;background:#000;border-radius:14px;overflow:hidden;min-height:200px}
+.lbimg img{max-width:100%;max-height:72vh;display:block}
+.lbn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:#ffffffe6;color:#16181c;font-size:24px;cursor:pointer}
+.lbn.p{left:10px}.lbn.n{right:10px}
+.lbx{justify-self:end;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#ffffff26;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.lbcap time{font:700 16px "Saira Condensed",sans-serif;color:#9fb4ff}
+.lbcap h3{margin:4px 0 6px;font-size:26px}.lbcap p{margin:0;color:#d3d7de;font-size:15px;max-width:75ch}
+.lbcap small{color:#9aa1ab}
+</style>
+<section class="band gal" id="galeria">
+  <div class="wrap">
+    <div class="ghead">
+      <div><h2>Galeria · AMX em ação</h2><p class="lead" style="margin:0">Registros das atividades de 2025, do Relatório de Atividades da associação.</p></div>
+      <div class="chips" id="gchips"></div>
+    </div>
+    <div class="ggrid" id="ggrid"></div>
+    <div class="gmore"><button class="btn ghost" id="gmore" type="button">Ver todas as atividades</button></div>
+  </div>
+</section>
+<dialog class="lb" id="lb" aria-label="Fotos da atividade">
+  <div class="lbw">
+    <button class="lbx" id="lbx" type="button">Fechar ✕</button>
+    <div class="lbimg"><img id="lbimg" alt=""><button class="lbn p" id="lbp" aria-label="Foto anterior" type="button">‹</button><button class="lbn n" id="lbn" aria-label="Próxima foto" type="button">›</button></div>
+    <div class="lbcap"><time id="lbd"></time><h3 id="lbt"></h3><p id="lbs"></p><small id="lbc"></small></div>
+  </div>
+</dialog>
 
 <style>
 .gov .top2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
@@ -442,6 +489,55 @@ tog.addEventListener('click',()=>{const o=menu.classList.toggle('open');tog.setA
 menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remove('open');tog.setAttribute('aria-expanded','false')}});
 
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copiado!'}catch(e){b.textContent='Selecione e copie'}setTimeout(()=>b.textContent='Copiar',2000)}));
+
+const gal=[
+['07 a 12/01','Brasília Chess Open 2025','c','Rafael Tuma Soares representou a AMX no torneio, disputado nas modalidades Clássico, Rápido e Blitz.',[0]],
+['17 a 26/01','Brazil Chess Series – Floripa','c','Atletas mourãoenses em Florianópolis, com pódios no School Open e no Standard.',[1,3,2]],
+['26/01','Torneio "Ano Cristão" – 1ª etapa','c','Isis Eduarda Roeder dos Santos campeã Sub-14 em Londrina.',[4]],
+['31/01','Aula Master AMX 2025','e','Aula do Grande Mestre Neuris Delgado Ramirez no Auditório do SESC de Campo Mourão.',[5]],
+['15/02','Amistoso AMX x Xadrez Peabiru','e','Encontro entre atletas do rendimento das duas equipes, em Peabiru.',[6]],
+['Fev','Alinhamento de Monitores 2025','f','Capacitação na UNESPAR com os monitores que ensinam xadrez em 22 locais do município.',[7]],
+['22/02','Festival Paranaense – etapa Campo Mourão','c','Crianças e jovens da AMX no Colégio Cívico-Militar Marechal Rondon.',[8]],
+['22/02','Circuito Alto da XV Mall – Curitiba','c','Daniel Alves de Vargas campeão Masculino Sub-12.',[9]],
+['23/02','Torneio "Ano Cristão" – 2ª etapa','c','Isis Eduarda campeã Sub-14 e vice no Aberto, em Londrina.',[10]],
+['28 a 30/03','Final do Festival Paranaense – São José dos Pinhais','c','Mais de 400 atletas. AMX campeã feminina e vice-campeã geral no Convencional.',[11]],
+['12/04','Circuito SESC – Nova Londrina','c','Sete atletas da AMX entre os destaques da 4ª etapa.',[12,13]],
+['31/05','Circuito Escolar de Xadrez – 1ª etapa','f','Recorde de 278 estudantes de cinco municípios na Escola Municipal Urupês.',[14,15]],
+['19 a 22/06','IV Copa Campo Mourão de Xadrez','c','Quatro dias de Blitz, Rápido, Convencional e Simultânea, com títulos para as atletas da AMX.',[17,16,18,19]],
+['26/06','Projeto AMX – Escola Espaço Aberto','f','Xadrez como ferramenta de inclusão para alunos surdos da rede municipal.',[20]],
+['02 a 05/08','Jogos Escolares do Paraná – Toledo','c','Tetracampeonato inédito no Paraná e vagas no Brasileiro Escolar.',[21]],
+['06/08','Projeto AMX – Escola Prof. Domingos José de Souza','f','Xadrez nas escolas municipais, em parceria com a Secretaria de Educação.',[22]],
+['26/08','Lídio Dias Delgado campeão Pan-Americano','c','Título Veteranos +65 em João Pessoa e conquista do título de Mestre Internacional.',[23]],
+['30/08','Circuito Escolar de Xadrez – 2ª etapa','f','Etapa no Colégio Estadual Cívico-Militar Unidade Polo.',[24]],
+['13/09','Circuito SESC – Cascavel','c','Cerca de 150 atletas na 16ª etapa, com bom desempenho mourãoense.',[25]],
+['19 a 21/09','Brasileiro de Xadrez Escolar – Caxambu','c','Delegação de 15 atletas; Isis Eduarda campeã brasileira Sub-14, invicta.',[27,26]],
+['20/09','Circuito SESC – Marechal Cândido Rondon','c','Mais de 200 atletas na 18ª etapa, com destaques de Campo Mourão.',[28,29]],
+['07/10','Desafio dos Mestres – Empreende Week','e','Grandes mestres enfrentaram a comunidade no maior evento de inovação da região.',[31,30]],
+['10 a 13/10','Jogos da Juventude do Paraná – Pato Branco','c','Vice-campeonato geral no masculino e no feminino, com 26 medalhas.',[33,32]],
+['01/11','Circuito Escolar de Xadrez – 3ª etapa','f','180 atletas de Campo Mourão e região no Colégio Conexão.',[35,34]],
+['03/12','Inauguração da nova sede da AMX','e','Nova sede no Centro Empresarial Cidade, inaugurada com um Torneio Blitz.',[36]],
+['05/12','Jogos Abertos do Paraná – fase estadual','c','Enxadristas mourãoenses representando o município.',[37,38,39]]];
+const cats={t:'Todas',c:'Competições',f:'Escolas e formação',e:'Eventos'};
+const img=i=>`galeria-g${String(i).padStart(2,'0')}.webp`;
+const ggrid=document.getElementById('ggrid'),gch=document.getElementById('gchips'),gm=document.getElementById('gmore');
+let gcat='t',gall=false;
+gch.innerHTML=Object.entries(cats).map(([k,v])=>`<button type="button" data-c="${k}" aria-pressed="${k==='t'}">${v}</button>`).join('');
+function grender(){const list=gal.map((g,i)=>[g,i]).filter(([g])=>gcat==='t'||g[2]===gcat);const show=gall?list:list.slice(0,8);
+ ggrid.innerHTML=show.map(([g,i])=>`<button class="gcard" type="button" data-i="${i}"><img class="ph" src="${img(g[4][0])}" alt="${g[1]}" loading="lazy" width="720" height="900">${g[4].length>1?`<span class="cnt">${g[4].length} fotos</span>`:''}<span class="tx"><time>${g[0]}/2025</time><b>${g[1]}</b></span></button>`).join('');
+ gm.parentElement.style.display=list.length>8&&!gall?'flex':'none'}
+grender();
+gch.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gcat=b.dataset.c;gch.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));grender()});
+gm.addEventListener('click',()=>{gall=true;grender()});
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');let la=0,lf=0;
+function lshow(){const g=gal[la];lbimg.src=img(g[4][lf]);lbimg.alt=g[1];document.getElementById('lbd').textContent=g[0]+'/2025';document.getElementById('lbt').textContent=g[1];document.getElementById('lbs').textContent=g[3];document.getElementById('lbc').textContent=g[4].length>1?`Foto ${lf+1} de ${g[4].length}`:'';
+ const m=g[4].length>1;document.getElementById('lbp').style.display=m?'':'none';document.getElementById('lbn').style.display=m?'':'none'}
+function lstep(d){const n=gal[la][4].length;lf=(lf+d+n)%n;lshow()}
+ggrid.addEventListener('click',e=>{const c=e.target.closest('.gcard');if(!c)return;la=+c.dataset.i;lf=0;lshow();try{lb.showModal()}catch(x){lb.setAttribute('open','')}});
+document.getElementById('lbx').addEventListener('click',()=>lb.close());
+document.getElementById('lbp').addEventListener('click',()=>lstep(-1));
+document.getElementById('lbn').addEventListener('click',()=>lstep(1));
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')lstep(-1);if(e.key==='ArrowRight')lstep(1)});
 
 const tlData=[
 ['29/10/2022','Assembleia Geral elege a 6ª Diretoria da AMX, para o mandato 2022–2024.'],
