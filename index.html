@@ -249,6 +249,25 @@ dialog.lb::backdrop{background:#0b0c0fee}
 .board-c dt{font-size:13px;color:var(--mut);margin-top:12px}
 .board-c dd{margin:0;font-weight:600}
 .board-c h4{font:700 18px/1.2 "Saira Condensed",sans-serif;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.oc{margin-top:40px;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,36px)}
+.oc-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:22px}
+.oc-h h3{margin:0;font-size:30px}.oc-h a{font-weight:600}
+.oc-root{display:flex;justify-content:center}
+.ob{border-radius:12px;padding:12px 18px;text-align:center;font:700 18px/1.15 "Saira Condensed",sans-serif;letter-spacing:.02em}
+.ob.top{background:var(--dk);color:#fff;min-width:min(340px,100%)}
+.ob.br{background:var(--ac);color:#fff}
+.oc-v{width:2px;height:22px;background:var(--mut);margin:0 auto}
+.oc-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;position:relative;padding-top:22px}
+.oc-cols::before{content:"";position:absolute;top:0;left:calc((100% - 28px)/4);right:calc((100% - 28px)/4);height:2px;background:var(--mut)}
+.oc-col{position:relative;display:flex;flex-direction:column;gap:14px}
+.oc-col::before{content:"";position:absolute;top:-22px;left:50%;width:2px;height:22px;background:var(--mut)}
+.oc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.op{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center}
+.op b{display:block;font-size:14px;line-height:1.25}.op span{font-size:13px;color:var(--mut)}
+.op.wide{grid-column:1/-1;border:2px solid var(--ac)}
+.oc-sub{font:700 15px "Saira Condensed",sans-serif;color:var(--mut);text-align:center;margin:4px 0 -4px}
+.oc-note{margin:22px 0 0;font-size:14px;color:var(--mut);text-align:center}
+@media(max-width:700px){.oc-cols{grid-template-columns:1fr;padding-top:0}.oc-cols::before,.oc-col::before{display:none}.oc-col+.oc-col{padding-top:10px}}
 @media(max-width:860px){.gov .top2,.boards{grid-template-columns:1fr;gap:24px}}
 </style>
 <section class="band gov" id="diretoria">
@@ -263,6 +282,39 @@ dialog.lb::backdrop{background:#0b0c0fee}
         <li><b>Diretoria Executiva</b><span>Administra a associação, executa programas e projetos e representa a AMX. Mandato de 2 anos, permitida uma recondução.</span></li>
         <li><b>Conselho Fiscal</b><span>Fiscaliza a gestão financeira e emite parecer sobre a prestação de contas anual antes da votação em assembleia.</span></li>
       </ul>
+    </div>
+    <div class="oc" aria-label="Organograma da AMX">
+      <div class="oc-h"><h3>Organograma · Gestão 2025–2026</h3><a href="organograma-amx-2025-2026.pdf" target="_blank" rel="noopener">Baixar em PDF →</a></div>
+      <div class="oc-root"><div class="ob top">Assembleia Geral</div></div>
+      <div class="oc-v"></div>
+      <div class="oc-cols">
+        <div class="oc-col">
+          <div class="ob br">Diretoria</div>
+          <div class="oc-grid">
+            <div class="op wide"><b>Marcos Vinícius Vicente</b><span>Presidente</span></div>
+            <div class="op"><b>Sandro Marcos Covalchuk</b><span>Vice-presidente</span></div>
+            <div class="op"><b>Liziane Corassari</b><span>Secretária</span></div>
+            <div class="op"><b>Geovani Oliveira Cruz</b><span>Diretor financeiro</span></div>
+            <div class="op"><b>Maykon Rodrigues Alves</b><span>Auxiliar do diretor financeiro</span></div>
+            <div class="op wide" style="border-width:1px;border-color:var(--line)"><b>Alan Zavarine da Silva</b><span>Diretor técnico</span></div>
+          </div>
+        </div>
+        <div class="oc-col">
+          <div class="ob br">Conselho Fiscal</div>
+          <p class="oc-sub">Titulares</p>
+          <div class="oc-grid">
+            <div class="op"><b>Renato José Biazon</b><span>1º membro</span></div>
+            <div class="op"><b>Denis Oliveira Sandes</b><span>2º membro</span></div>
+            <div class="op wide" style="border-width:1px;border-color:var(--line)"><b>Emilio de Paolis Junior</b><span>3º membro</span></div>
+          </div>
+          <p class="oc-sub">Suplentes</p>
+          <div class="oc-grid">
+            <div class="op"><b>Paulo Cesar da Silva</b><span>Suplente</span></div>
+            <div class="op"><b>Vanderlize Neitzke Dalarosa</b><span>Suplente</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="oc-note">Gestão de 01/01/2025 a 31/12/2026 · Ata de Reunião Ordinária de 17/12/2024, registrada em 14/01/2025.</p>
     </div>
     <div class="boards">
       <article class="board-c">
