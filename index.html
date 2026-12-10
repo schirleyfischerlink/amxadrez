@@ -299,6 +299,7 @@ dialog.lb::backdrop{background:#0b0c0fee}
 
 <style>
 .transp{background:var(--soft);border-block:1px solid var(--line)}
+.decl{margin:22px 0 0;max-width:820px;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--ac);border-radius:0 14px 14px 0;padding:18px 22px;font-size:17px}.decl strong{display:block;font:700 20px/1.2 "Saira Condensed",sans-serif;margin-bottom:4px;color:var(--ac2)}
 .transp h3.sub{font-size:30px;margin:48px 0 6px}
 .transp .hint{color:var(--mut);margin:0 0 18px;font-size:15px}
 .tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px solid var(--ac);display:grid;gap:14px}
@@ -325,18 +326,19 @@ a.doc:hover{transform:translateY(-3px);box-shadow:0 14px 30px #0000001a}
   <div class="wrap">
     <h2>Transparência</h2>
     <p class="lead">Publicidade dos atos administrativos, dos recursos recebidos e das prestações de contas é compromisso estatutário da AMX, nos termos dos arts. 18 e 18-A da Lei nº 9.615/1998. Documentos publicados com dados pessoais protegidos (LGPD).</p>
+    <p class="decl"><strong>Declaração</strong>A Diretoria empossada garante a autenticidade, a integridade, a veracidade e a atualização das informações disponibilizadas neste site.</p>
 
     <h3 class="sub">Linha do tempo</h3>
     <p class="hint">Atos da entidade em ordem cronológica de realização.</p>
     <ul class="tl" id="tl"></ul>
 
     <h3 class="sub">Prestação de contas</h3>
-    <p class="hint">Balanço patrimonial, demonstração do resultado (DRE), parecer do Conselho Fiscal e ata de aprovação, por exercício.</p>
+    <p class="hint">Balanço patrimonial, demonstração do resultado (DRE), relatório financeiro, parecer do Conselho Fiscal e ata de aprovação, por exercício.</p>
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="docs" id="pc" role="tabpanel"></div>
 
     <h3 class="sub">Documentos institucionais</h3>
-    <p class="hint">Estatuto vigente e as três últimas atas de eleição, em ordem de data.</p>
+    <p class="hint">Estatuto vigente, as três últimas atas de eleição e declarações da entidade, em ordem de data.</p>
     <div class="docs" id="inst"></div>
 
     <p class="cnpj"><strong>CNPJ 20.945.562/0001-15</strong> · Associação Privada · Situação cadastral: ativa desde 11/08/2014</p>
@@ -554,11 +556,13 @@ const pc={
 '2024':[{d:'31/12/2024',t:'Balanço Patrimonial',p:'Exercício encerrado em 31/12/2024.',f:'balanco-2024.pdf'},
  {d:'31/12/2024',t:'Demonstração do Resultado (DRE)',p:'Receitas e despesas do exercício 2024.',f:'dre-2024.pdf'},
  {d:'2025',t:'Parecer do Conselho Fiscal',p:'Parecer sobre as contas do exercício 2024.'},
+ {d:'27/08/2026',t:'Relatório Financeiro 2024',p:'Origens e aplicações dos recursos do exercício, assinado pelo presidente.',f:'relatorio-financeiro-2024.pdf'},
  {d:'28/08/2026',t:'Ata de aprovação',p:'AGE que ratifica a prestação de contas de 2024 (aprovada em 10/06/2025).',f:'ata-assembleia-28-08-2026.pdf'}],
 '2025':[{d:'31/12/2025',t:'Balanço Patrimonial',p:'Exercício encerrado em 31/12/2025.',f:'balanco-2025.pdf'},
  {d:'31/12/2025',t:'Demonstração do Resultado (DRE)',p:'Receitas e despesas do exercício 2025.',f:'dre-2025.pdf'},
  {d:'31/12/2025',t:'Relatório de Atividades 2025',p:'Competições, projeto nas escolas e capacitações realizadas no ano.',f:'relatorio-atividades-2025.pdf'},
  {d:'2026',t:'Parecer do Conselho Fiscal',p:'Parecer favorável às contas do exercício 2025.'},
+ {d:'27/08/2026',t:'Relatório Financeiro 2025',p:'Origens e aplicações dos recursos do exercício, assinado pelo presidente.',f:'relatorio-financeiro-2025.pdf'},
  {d:'28/08/2026',t:'Ata de aprovação',p:'AGE que aprova a prestação de contas de 2025.',f:'ata-assembleia-28-08-2026.pdf'}]};
 const anos=Object.keys(pc),tabs=document.getElementById('tabs'),pcEl=document.getElementById('pc');
 function ano(a){pcEl.innerHTML=pc[a].map(card).join('');tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.a===a))}
@@ -570,7 +574,8 @@ document.getElementById('inst').innerHTML=[
  {d:'17/12/2024',t:'Ata de eleição 2025–2026',p:'Eleição da Diretoria e do Conselho Fiscal.',f:'ata-eleicao-2024-12-17.pdf'},
  {d:'28/08/2026',t:'Estatuto Social vigente',p:'5ª alteração, aprovada em AGE e registrada em 02/09/2026.',f:'estatuto-amx-2026.pdf'},
  {d:'30/10/2026',t:'Ata de eleição 2027–2028',p:'Eleição da Diretoria e do Conselho Fiscal; posse em 01/01/2027.',f:'ata-eleicao-2026-10-30.pdf'},
- {d:'01/12/2026',t:'Cartão CNPJ',p:'Comprovante de inscrição e situação cadastral.',f:'cartao-cnpj-amx.pdf'}].map(card).join('');
+ {d:'01/12/2026',t:'Cartão CNPJ',p:'Comprovante de inscrição e situação cadastral.',f:'cartao-cnpj-amx.pdf'},
+ {d:'07/12/2026',t:'Participação de atletas nos colegiados de direção',p:'Declaração do art. 14 da Portaria ME nº 115/2018 (art. 18, VII, da Lei Pelé).',f:'declaracao-atletas-colegiados.pdf'}].map(card).join('');
 
 const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
