@@ -370,6 +370,8 @@ a.doc:hover{transform:translateY(-3px);box-shadow:0 14px 30px #0000001a}
 .doc h4{font:700 21px/1.1 "Saira Condensed",sans-serif;margin:0}.doc p{margin:0;color:var(--mut);font-size:15px;flex:1}
 .doc .go{font-weight:600;color:var(--ac2)}
 .doc.pend{border-style:dashed;background:transparent}.doc.pend .ico{background:var(--mut)}.doc.pend .go{color:var(--mut)}
+.doc{position:relative}.doc .tag{position:absolute;top:18px;right:18px;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac2);font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
+.pj{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:4px 0 6px;font-size:14px}.pj dt{color:var(--mut)}.pj dd{margin:0;font-weight:600}
 .cnpj{margin-top:28px;font-size:15px;color:var(--mut)}
 @media(max-width:960px){.docs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.docs{grid-template-columns:1fr}}
@@ -388,6 +390,12 @@ a.doc:hover{transform:translateY(-3px);box-shadow:0 14px 30px #0000001a}
     <p class="hint">Balanço patrimonial, demonstração do resultado (DRE), relatório financeiro, parecer do Conselho Fiscal e ata de aprovação, por exercício.</p>
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="docs" id="pc" role="tabpanel"></div>
+
+    <h3 class="sub">Projetos e Publicações</h3>
+    <p class="hint">Projetos da AMX aprovados pela Lei de Incentivo ao Esporte e suas publicações oficiais.</p>
+    <div class="docs">
+      <a class="doc" href="dou-deliberacao-1708-2025.pdf" target="_blank" rel="noopener"><span class="tag">Publicações</span><span class="ico">PDF</span><span class="dt">29/01/2025</span><h4>Diário Oficial da União</h4><p>Deliberação nº 1.708/2025 do Ministério do Esporte: aprovação do projeto "Xadrez, um Esporte Educacional" para captação (item 15, pág. 5).</p><dl class="pj"><dt>Processo</dt><dd>71000.069945/2024-70</dd><dt>Registro</dt><dd>2404858</dd><dt>Manifestação</dt><dd>Desporto de Rendimento</dd><dt>Valor autorizado</dt><dd>R$ 315.453,58</dd><dt>Captação até</dt><dd>18/12/2026</dd></dl><span class="go">Baixar documento →</span></a>
+    </div>
 
     <h3 class="sub">Documentos institucionais</h3>
     <p class="hint">Estatuto vigente, as três últimas atas de eleição e declarações da entidade, em ordem de data.</p>
@@ -597,6 +605,7 @@ const tlData=[
 ['29/10/2022','Assembleia Geral elege a 6ª Diretoria da AMX, para o mandato 2022–2024.'],
 ['17/12/2024','Assembleia elege a Diretoria e o Conselho Fiscal para a gestão 2025–2026.'],
 ['31/12/2024','Encerramento do exercício 2024: balanço patrimonial e DRE.'],
+['29/01/2025','Diário Oficial da União publica a Deliberação nº 1.708/2025: projeto "Xadrez, um Esporte Educacional" autorizado a captar R$ 315.453,58 pela Lei de Incentivo ao Esporte.'],
 ['10/06/2025','Assembleia aprova a prestação de contas do exercício 2024.'],
 ['31/12/2025','Encerramento do exercício 2025: balanço patrimonial, DRE e relatório de atividades.'],
 ['28/08/2026','Assembleia Geral Extraordinária aprova a 5ª alteração do Estatuto (arts. 18 e 18-A da Lei Pelé e Portaria ME nº 115/2018), ratifica as contas de 2024 e aprova as contas de 2025 com parecer favorável do Conselho Fiscal.'],
