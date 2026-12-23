@@ -607,14 +607,14 @@ const card=d=>d.f?`<a class="doc" href="${d.f}" target="_blank" rel="noopener"><
 const pc={
 '2024':[{d:'31/12/2024',t:'Balanço Patrimonial',p:'Exercício encerrado em 31/12/2024.',f:'balanco-2024.pdf'},
  {d:'31/12/2024',t:'Demonstração do Resultado (DRE)',p:'Receitas e despesas do exercício 2024.',f:'dre-2024.pdf'},
- {d:'2025',t:'Parecer do Conselho Fiscal',p:'Parecer sobre as contas do exercício 2024.'},
  {d:'27/08/2026',t:'Relatório Financeiro 2024',p:'Origens e aplicações dos recursos do exercício, assinado pelo presidente.',f:'relatorio-financeiro-2024.pdf'},
+ {d:'27/08/2026',t:'Parecer do Conselho Fiscal',p:'Parecer favorável à aprovação das contas do exercício 2024.',f:'parecer-conselho-fiscal-2024.pdf'},
  {d:'28/08/2026',t:'Ata de aprovação',p:'AGE que ratifica a prestação de contas de 2024 (aprovada em 10/06/2025).',f:'ata-assembleia-28-08-2026.pdf'}],
 '2025':[{d:'31/12/2025',t:'Balanço Patrimonial',p:'Exercício encerrado em 31/12/2025.',f:'balanco-2025.pdf'},
  {d:'31/12/2025',t:'Demonstração do Resultado (DRE)',p:'Receitas e despesas do exercício 2025.',f:'dre-2025.pdf'},
  {d:'31/12/2025',t:'Relatório de Atividades 2025',p:'Competições, projeto nas escolas e capacitações realizadas no ano.',f:'relatorio-atividades-2025.pdf'},
- {d:'2026',t:'Parecer do Conselho Fiscal',p:'Parecer favorável às contas do exercício 2025.'},
  {d:'27/08/2026',t:'Relatório Financeiro 2025',p:'Origens e aplicações dos recursos do exercício, assinado pelo presidente.',f:'relatorio-financeiro-2025.pdf'},
+ {d:'27/08/2026',t:'Parecer do Conselho Fiscal',p:'Parecer favorável à aprovação das contas do exercício 2025.',f:'parecer-conselho-fiscal-2025.pdf'},
  {d:'28/08/2026',t:'Ata de aprovação',p:'AGE que aprova a prestação de contas de 2025.',f:'ata-assembleia-28-08-2026.pdf'}]};
 const anos=Object.keys(pc),tabs=document.getElementById('tabs'),pcEl=document.getElementById('pc');
 function ano(a){pcEl.innerHTML=pc[a].map(card).join('');tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.a===a))}
